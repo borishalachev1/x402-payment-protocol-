@@ -3,7 +3,7 @@ pragma solidity 0.8.28;
 
 /**
  * @title x402Permit2Proxy
- * @author Cyfrin/X402 Implementation
+ * @author Boris
  * @custom:security-contact security@example.com
  * @notice Production-grade implementation of X402 Permit2 Proxy for gasless ERC-20 payments
  * @dev This contract acts as the authorized spender for Permit2, enforcing destination integrity via witness pattern

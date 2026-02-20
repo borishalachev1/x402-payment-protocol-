@@ -304,6 +304,8 @@ MIT License - see [LICENSE](LICENSE) file
 
 ## 👤 Author
 
+**Boris Halachev** ([@borishalachev1](https://github.com/borishalachev1))
+
 Built as a technical demonstration of advanced Solidity patterns:
 
 - Permit2 integration
