@@ -149,3 +149,7 @@ This is primarily a portfolio project, but suggestions and feedback are welcome!
 ---
 
 **Built with ❤️ by Boris Halachev**
+# x402-payment-protocol-
+# x402-payment-protocol-
+# x402-payment-protocol-
+# x402-payment-protocol-
