@@ -1,256 +1,105 @@
-# 🚀 QUICK START - Deploy in 15 Minutes
+# Quick Start Guide
 
-> **Goal:** Get this contract deployed to testnet and on your GitHub portfolio ASAP
+Get this contract deployed to Base Sepolia testnet.
 
----
+## Prerequisites
 
-## ⚡ The Fastest Path (Copy-Paste Commands)
+You'll need:
+- [Foundry](https://getfoundry.sh/) installed
+- Git
+- A wallet (MetaMask works)
+- Testnet ETH from [Base Sepolia Faucet](https://www.coinbase.com/faucets/base-ethereum-goerli-faucet)
+- [BaseScan API key](https://basescan.org/myapikey) for verification
 
-### **Step 1: Setup (2 minutes)**
+## Setup
 
 ```bash
-# Install Foundry
-curl -L https://foundry.paradigm.xyz | bash
-foundryup
-
-# Navigate to your project
-cd path/to/your/project
-
-# Install dependencies
+git clone https://github.com/borishalachev1/x402-payment-protocol-.git
+cd x402-payment-protocol-
 forge install
 ```
 
----
+## Configuration
 
-### **Step 2: Create Wallet (1 minute)**
+Create a `.env` file:
 
 ```bash
-# Generate new wallet
-cast wallet new
+cp .env.example .env
 ```
 
-**✋ STOP! Save these somewhere safe:**
-- Address: `0x...`
-- Private key: `0x...`
+Edit `.env` with your values:
 
-```bash
-# Import to secure keystore
-cast wallet import deployer --interactive
-# Paste your private key when prompted
-# Create a password
-```
-
----
-
-### **Step 3: Get Testnet Funds (3 minutes)**
-
-1. **Go to:** https://www.coinbase.com/faucets/base-ethereum-sepolia-faucet
-2. **Paste your address** (from Step 2)
-3. **Click "Send me ETH"**
-4. **Wait ~30 seconds**
-
-**Verify you got it:**
-```bash
-cast balance YOUR_ADDRESS --rpc-url https://sepolia.base.org
-# Should show: 50000000000000000 (0.05 ETH)
-```
-
----
-
-### **Step 4: Configure Environment (1 minute)**
-
-```bash
-# Create .env file
-cat > .env << 'EOF'
+```env
+PRIVATE_KEY=0x...  # Your wallet private key (keep this secret!)
+BASESCAN_API_KEY=...  # For contract verification
 BASE_SEPOLIA_RPC_URL=https://sepolia.base.org
-BASESCAN_API_KEY=YOURAPIKEY
-EOF
 ```
 
-**Get API Key:**
-- Go to: https://basescan.org/myapikey
-- Create free account
-- Copy API key
-- Replace `YOURAPIKEY` in .env
-
----
-
-### **Step 5: Test (1 minute)**
+## Testing
 
 ```bash
-# Run tests to make sure everything works
 forge test -vvv
 ```
 
-**Expected:** All tests should pass ✅
-
----
-
-### **Step 6: DEPLOY! (2 minutes)**
+All tests should pass. If you want to check coverage:
 
 ```bash
-forge script script/Deploy.s.sol:DeployX402Permit2Proxy \
-  --rpc-url base_sepolia \
-  --account deployer \
+forge coverage
+```
+
+## Deployment
+
+Run this to deploy to Base Sepolia testnet:
+
+```bash
+forge script script/Deploy.s.sol:Deploy \
+  --rpc-url $BASE_SEPOLIA_RPC_URL \
   --broadcast \
-  --verify
+  --verify \
+  -vvvv
 ```
 
-**Enter your keystore password when prompted**
+This will:
+1. Deploy using CREATE2 (same address on all chains)
+2. Verify the contract on BaseScan
+3. Save deployment info to `broadcast/`
 
----
+You'll see output like:
 
-### **Step 7: Save Your Contract Address (1 minute)**
-
-**Look for this in the output:**
 ```
-x402Permit2Proxy deployed at: 0xYourContractAddress123...
-```
-
-**Copy that address!**
-
-**Verify on BaseScan:**
-```
-https://sepolia.basescan.org/address/0xYourContractAddress123
+Contract Address: 0x1111...
+✅ Contract verification successful
 ```
 
----
+## Verification
 
-### **Step 8: Create GitHub Repo (4 minutes)**
+Go to [BaseScan Sepolia](https://sepolia.basescan.org/) and search for your contract address.
 
-```bash
-# Initialize git
-git init
-git add .
-git commit -m "feat: x402 Permit2 Proxy implementation"
+You should see verified source code with Read/Write tabs available.
 
-# Create repo on GitHub (go to github.com/new)
-# Name it: x402-permit2-proxy
-# Make it PUBLIC
+## Using the contract
 
-# Push to GitHub
-git remote add origin https://github.com/YOUR_USERNAME/x402-permit2-proxy.git
-git branch -M main
-git push -u origin main
-```
+You can interact with it through:
+- BaseScan's web interface (Read/Write tabs)
+- Command line with cast:
+  ```bash
+  cast call <CONTRACT_ADDRESS> "PERMIT2()" --rpc-url $BASE_SEPOLIA_RPC_URL
+  ```
+- Integration via ethers.js or viem
 
----
+## Next steps
 
-### **Step 9: Update README (2 minutes)**
+### Deploy to other networks
 
-**Replace the deployment table in README.md:**
+The same deployment script works on:
+- Ethereum mainnet/Sepolia
+- Base mainnet
+- Polygon, Arbitrum, Optimism
 
-```markdown
-## 🌐 Live Deployments
+Just change the RPC URL and network in your `.env`.
 
-### Testnet
+### Integration
 
-| Network | Address | Explorer |
-|---------|---------|----------|
-| Base Sepolia | `0xYourContractAddress123` | [View on BaseScan](https://sepolia.basescan.org/address/0xYourContractAddress123) |
-```
+Check the x402 protocol documentation for examples of integrating this contract into applications.
 
-**Commit and push:**
-```bash
-git add README.md
-git commit -m "docs: add deployed contract address"
-git push
-```
-
----
-
-## ✅ YOU'RE DONE!
-
-### **What You Now Have:**
-
-✅ Smart contract deployed on Base Sepolia  
-✅ Contract verified on BaseScan (green checkmark)  
-✅ Professional GitHub repository  
-✅ Live testnet deployment link  
-✅ Portfolio piece for LimeChain  
-
----
-
-## 🎯 Share With LimeChain
-
-**When applying, include:**
-
-> "I've implemented a production-grade Permit2 proxy for gasless ERC-20 payments. The contract demonstrates advanced Solidity patterns including EIP-712 witness signatures and CREATE2 deployment. Live deployment: https://sepolia.basescan.org/address/0xYourAddress  
-> GitHub: https://github.com/YOUR_USERNAME/x402-permit2-proxy"
-
----
-
-## 📋 Troubleshooting
-
-### "Insufficient funds"
-→ Go back to faucet, get more ETH
-
-### "Verification failed"
-→ Run manual verification:
-```bash
-forge verify-contract \
-  YOUR_CONTRACT_ADDRESS \
-  x402Permit2Proxy \
-  --chain-id 84532 \
-  --constructor-args $(cast abi-encode "constructor(address)" 0x000000000022D473030F116dDEE9F6B43aC78BA3)
-```
-
-### "Tests failing"
-→ Make sure you ran `forge install` first
-
----
-
-## 🎨 Make It Even Better (Optional)
-
-### Add Topics to GitHub Repo:
-1. Go to your repo → Settings → About
-2. Add topics: `solidity`, `ethereum`, `blockchain`, `permit2`, `x402`, `defi`
-
-### Pin to Your Profile:
-1. Go to your GitHub profile
-2. Click "Customize your pins"
-3. Select this repo
-
-### Add More Documentation:
-```bash
-# Copy these files to your repo root
-cp ARCHITECTURE.md .
-cp TEST_SHOWCASE.md .
-git add .
-git commit -m "docs: add technical architecture and test documentation"
-git push
-```
-
----
-
-## ⏱️ Total Time: ~15 minutes
-
-1. Setup: 2 min
-2. Wallet: 1 min
-3. Faucet: 3 min
-4. Config: 1 min
-5. Test: 1 min
-6. Deploy: 2 min
-7. Save address: 1 min
-8. GitHub: 4 min
-9. Update README: 2 min
-
-**TOTAL: 17 minutes** (with buffer)
-
----
-
-## 🏆 Congratulations!
-
-You now have a professional blockchain portfolio piece that demonstrates:
-
-✅ Smart contract development  
-✅ Testing methodology  
-✅ Deployment experience  
-✅ Documentation skills  
-✅ Security awareness  
-
-**This is exactly what LimeChain wants to see!** 🚀
-
----
-
-**Questions? Issues? Paste the error and I'll help!**
+The contract accepts Permit2 signatures with witness data to enable gasless payments while preventing payment redirection attacks.
