@@ -30,3 +30,6 @@ lcov.info
 # OS
 .DS_Store
 Thumbs.db
+
+# Cyfrin solskill (cloned for testing utilities)
+solskill/
