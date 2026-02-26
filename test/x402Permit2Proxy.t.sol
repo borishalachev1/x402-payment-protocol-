@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import {Test, console2} from "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 import {x402Permit2Proxy} from "../src/x402Permit2Proxy.sol";
 import {ISignatureTransfer} from "permit2/src/interfaces/ISignatureTransfer.sol";
-import {ERC20Mock} from "forge-std/mocks/MockERC20.sol";
+import {MockERC20} from "permit2/test/mocks/MockERC20.sol";
 
 /**
  * @title x402Permit2ProxyTest
@@ -17,7 +17,7 @@ contract x402Permit2ProxyTest is Test {
     //////////////////////////////////////////////////////////////*/
 
     x402Permit2Proxy public proxy;
-    ERC20Mock public token;
+    MockERC20 public token;
     address public permit2;
     address public user;
     address public recipient;
@@ -43,7 +43,7 @@ contract x402Permit2ProxyTest is Test {
         proxy = new x402Permit2Proxy(permit2);
         
         // Deploy mock token
-        token = new ERC20Mock();
+        token = new MockERC20("Test Token", "TEST", 6);
         token.mint(user, INITIAL_BALANCE);
     }
 
@@ -108,7 +108,7 @@ contract x402Permit2ProxyTest is Test {
         });
 
         x402Permit2Proxy.Witness memory witness =
-            x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp - 100, extra: ""});
+            x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp, extra: ""});
 
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -149,9 +149,9 @@ contract x402Permit2ProxyTest is Test {
 
     /// @notice Fuzz test: amount exceeding permitted should always revert
     function testFuzz_RevertWhen_AmountExceedsPermitted(uint256 permittedAmount, uint256 requestedAmount) public {
-        // Bound amounts to reasonable ranges
-        permittedAmount = bound(permittedAmount, 1, 1_000_000e6);
-        requestedAmount = bound(requestedAmount, permittedAmount + 1, 2_000_000e6);
+        // Bound amounts to reasonable ranges to avoid overflow
+        permittedAmount = bound(permittedAmount, 1, 1_000_000e6 - 1);
+        requestedAmount = bound(requestedAmount, permittedAmount + 1, 1_000_000e6);
 
         ISignatureTransfer.PermitTransferFrom memory permit = ISignatureTransfer.PermitTransferFrom({
             permitted: ISignatureTransfer.TokenPermissions({token: address(token), amount: permittedAmount}),
@@ -160,7 +160,7 @@ contract x402Permit2ProxyTest is Test {
         });
 
         x402Permit2Proxy.Witness memory witness =
-            x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp - 100, extra: ""});
+            x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp, extra: ""});
 
         vm.expectRevert(
             abi.encodeWithSelector(

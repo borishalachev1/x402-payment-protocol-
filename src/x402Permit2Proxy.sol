@@ -81,7 +81,7 @@ contract x402Permit2Proxy {
     }
 
     /// @notice Struct to group EIP-2612 parameters and reduce stack depth
-    struct EIP2612Permit {
+    struct Eip2612Permit {
         uint256 value;
         uint256 deadline;
         bytes32 r;
@@ -128,7 +128,7 @@ contract x402Permit2Proxy {
     /// @param witness The witness data enforcing destination
     /// @param signature The signature authorizing the transfer
     function settleWith2612(
-        EIP2612Permit calldata permit2612,
+        Eip2612Permit calldata permit2612,
         uint256 amount,
         ISignatureTransfer.PermitTransferFrom calldata permit,
         address owner,
