@@ -74,10 +74,11 @@ contract x402Permit2Proxy {
 
     /// @notice Witness struct enforces payment destination integrity
     /// @dev The 'to' address cannot be modified by the facilitator
+    /// @dev Field order MUST match WITNESS_TYPE_STRING for correct EIP-712 encoding
     struct Witness {
+        bytes extra;
         address to;
         uint256 validAfter;
-        bytes extra;
     }
 
     /// @notice Struct to group EIP-2612 parameters and reduce stack depth
@@ -181,6 +182,7 @@ contract x402Permit2Proxy {
             ISignatureTransfer.SignatureTransferDetails({to: witness.to, requestedAmount: amount});
 
         // Reconstruct witness hash to enforce integrity
+        // Field order: extra (hashed), to, validAfter - must match WITNESS_TYPEHASH
         bytes32 witnessHash = keccak256(
             abi.encode(WITNESS_TYPEHASH, keccak256(witness.extra), witness.to, witness.validAfter)
         );

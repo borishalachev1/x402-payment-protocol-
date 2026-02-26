@@ -82,7 +82,7 @@ contract x402Permit2ProxyTest is Test {
         });
 
         x402Permit2Proxy.Witness memory witness =
-            x402Permit2Proxy.Witness({to: recipient, validAfter: futureTime, extra: ""});
+            x402Permit2Proxy.Witness({extra: "", to: recipient, validAfter: futureTime});
 
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -108,7 +108,7 @@ contract x402Permit2ProxyTest is Test {
         });
 
         x402Permit2Proxy.Witness memory witness =
-            x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp - 100, extra: ""});
+            x402Permit2Proxy.Witness({extra: "", to: recipient, validAfter: block.timestamp - 100});
 
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -136,7 +136,7 @@ contract x402Permit2ProxyTest is Test {
         });
 
         x402Permit2Proxy.Witness memory witness =
-            x402Permit2Proxy.Witness({to: recipient, validAfter: futureTime, extra: ""});
+            x402Permit2Proxy.Witness({extra: "", to: recipient, validAfter: futureTime});
 
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -160,7 +160,7 @@ contract x402Permit2ProxyTest is Test {
         });
 
         x402Permit2Proxy.Witness memory witness =
-            x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp - 100, extra: ""});
+            x402Permit2Proxy.Witness({extra: "", to: recipient, validAfter: block.timestamp - 100});
 
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -175,10 +175,10 @@ contract x402Permit2ProxyTest is Test {
     function testFuzz_WitnessHashDeterministic(address to, uint256 validAfter, bytes memory extra) public view {
         // Create witness
         x402Permit2Proxy.Witness memory witness1 =
-            x402Permit2Proxy.Witness({to: to, validAfter: validAfter, extra: extra});
+            x402Permit2Proxy.Witness({extra: extra, to: to, validAfter: validAfter});
 
         x402Permit2Proxy.Witness memory witness2 =
-            x402Permit2Proxy.Witness({to: to, validAfter: validAfter, extra: extra});
+            x402Permit2Proxy.Witness({extra: extra, to: to, validAfter: validAfter});
 
         // Calculate hashes
         bytes32 hash1 = keccak256(
@@ -229,6 +229,6 @@ contract x402Permit2ProxyTest is Test {
     }
 
     function _createDefaultWitness() internal view returns (x402Permit2Proxy.Witness memory) {
-        return x402Permit2Proxy.Witness({to: recipient, validAfter: block.timestamp - 100, extra: ""});
+        return x402Permit2Proxy.Witness({extra: "", to: recipient, validAfter: block.timestamp - 100});
     }
 }
